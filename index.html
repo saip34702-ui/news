@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ajintha Times - News Portal</title>
+
+<!-- Font Awesome for Social Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+/* GENERAL */
+body { font-family: Arial, sans-serif; margin:0; background:#f9f9f9; color:#222; }
+h1,h2,h3{ margin:0; }
+
+/* HEADER */
+header { 
+  background:#f3f0f0; 
+  color:#0c0c0c; 
+  padding:12px 20px; 
+  display:flex; 
+  justify-content:space-between; 
+  align-items:center; 
+  position:sticky; 
+  top:0; 
+  z-index:1000; 
+}
+header h1{ font-size:24px; }
+
+header .btn-header {
+  background: transparent;
+  border: 2px solid red;
+  color: rgb(244, 1, 1);
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.3s;
+  margin-left: 5px;
+}
+header .btn-header:hover {
+  background: red;
+  color: #fff;
+}
+
+header .btn1-header{
+  background: #c46d6d;
+  border: none;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.3s;
+  margin-left: 5px;
+}
+header .btn1-header:hover { background: #660000; }
+
+/* Social Icons */
+header .social-icon {
+  color: #444;
+  font-size: 18px;
+  border: 1px solid #ccc;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+header .social-icon:hover {
+  color: #fff;
+  background: #b30000;
+  border-color: #b30000;
+}
+
+/* NAVIGATION */
+nav{ display:flex; overflow-x:auto; background:#fff; border-bottom:1px solid #ccc; }
+nav a{ padding:12px 16px; color:#333; text-decoration:none; font-weight:bold; white-space:nowrap; cursor:pointer; transition:all 0.3s; }
+nav a:hover, nav a.active{ background:#b30000; color:#fff; }
+
+/* TICKER */
+.ticker{ background:#f1f1f1; padding:8px 12px; font-size:14px; overflow:hidden; white-space:nowrap; }
+.ticker span{ display:inline-block; padding-left:100%; animation:scroll 15s linear infinite; }
+@keyframes scroll{ 0% { transform:translateX(0); } 100% { transform:translateX(-100%); } }
+
+/* MAIN */
+main{ max-width:1100px; margin:20px auto; padding:0 15px; display:grid; grid-template-columns:2fr 1fr; gap:20px; }
+.content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.article{ background:#fff; border:1px solid #ddd; border-radius:6px; overflow:hidden; margin-bottom:20px; transition: transform 0.2s, box-shadow 0.2s; cursor:pointer; }
+.article:hover{ transform:translateY(-3px); box-shadow:0 4px 12px rgba(0,0,0,0.1); }
+.article img{ width:100%; height:200px; object-fit:cover; }
+.article-content{ padding:15px; }
+.article-content h2{ font-size:20px; margin-bottom:10px; }
+.article-content h2:hover{ text-decoration:underline; cursor:pointer; }
+
+/* Sidebar */
+.sidebar-block{ background:#fff; border:1px solid #ddd; border-radius:6px; padding:12px; margin-bottom:20px; }
+.sidebar-block h3{ font-size:18px; margin-bottom:10px; border-bottom:1px solid #ccc; padding-bottom:5px; }
+.sidebar-block ul{ list-style:none; padding:0; }
+.sidebar-block li{ margin-bottom:8px; }
+.sidebar-block a{ color:#0b0ff8; text-decoration:none; }
+.sidebar-block a:hover{ text-decoration:underline; }
+
+/* FOOTER */
+footer{ background:#222; color:#ccc; text-align:center; padding:20px; margin-top:30px; font-size:14px; }
+
+/* SIGNUP BANNER */
+.signup-banner {
+  width: 50%;
+  margin: 30px auto;
+  background: linear-gradient(135deg,#bfbebf,#f74add);
+  color: #120f0f;
+  text-align: center;
+  padding: 30px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  animation: slideUpFade 1s ease-out;
+}
+.signup-banner h2 { margin-bottom: 10px; font-size: 24px; }
+.signup-banner p { margin-bottom: 15px; font-size: 16px; }
+.signup-banner input {
+  padding: 12px;
+  width: 70%;
+  border: none;
+  border-radius: 6px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+.signup-banner button {
+  padding: 12px 25px;
+  background: #ffdd59;
+  color: #1e3c72;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 15px;
+  transition: background 0.3s;
+}
+.signup-banner button:hover { background: #fff; color: #1e3c72; }
+@keyframes slideUpFade {
+  0% { opacity:0; transform: translateY(50px); }
+  100% { opacity:1; transform: translateY(0); }
+}
+
+/* CONTAINERS */
+.container{ max-width:800px; margin:40px auto; background:#fff; padding:25px 30px; border-radius:8px; box-shadow:0 4px 10px rgba(0,0,0,0.1); }
+.container h2{ color:#b30000; text-align:center; margin-bottom:25px; }
+form label{ display:block; font-weight:bold; margin:12px 0 6px; }
+form input, form select, form textarea{ width:100%; padding:10px; font-size:14px; border:1px solid #ccc; border-radius:6px; box-sizing:border-box; }
+form textarea{ resize:vertical; height:120px; }
+
+.btn{ display:inline-block; background:#b30000; color:#fff; padding:10px 20px; border-radius:6px; border:none; font-size:15px; cursor:pointer; transition: background 0.3s; margin-top:20px; margin-right:10px; }
+.btn:hover{ background:#800000; }
+
+/* Sections */
+#siteSection, #adminSection, #loginSection, #enewsSection, #newsDetailSection { display:none; }
+#siteSection.active, #adminSection.active, #loginSection.active, #enewsSection.active, #newsDetailSection.active{ display:block; }
+
+/* PDF Preview */
+#pdfPreview iframe{ width:100%; height:80vh; border:none; }
+
+@media(max-width:768px){
+  main{ grid-template-columns:1fr; }
+  header{ flex-direction:column; align-items:flex-start; }
+  header .btn-header{ margin-top:8px; }
+  .signup-banner { width: 90%; }
+  .signup-banner input { width: 100%; margin-bottom: 10px; }
+  .signup-banner button { width: 100%; }
+  .content { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Ajintha Times</h1>
+  <div style="flex:1; text-align:center;">
+    <button class="btn-header" onclick="showSection('enewsSection')"> Read eNews</button>
+  </div>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <a href="https://www.facebook.com/ritesh.mahabale" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+    <a href="https://www.instagram.com/ritesh____m?igsh=MWx2d2tkaHUyOHN0bw==" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+    <a href="https://wa.me/qr/LNZD3SW2SLUJM1" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+    <button class="btn1-header" onclick="showSection('loginSection')">Admin Panel</button>
+  </div>
+</header>
+
+<!-- SITE SECTION -->
+<section id="siteSection" class="active">
+  <nav>
+    <a onclick="filterNews('Top Stories', this)" class="active">Top Stories</a>
+    <a onclick="filterNews('India', this)">India</a>
+    <a onclick="filterNews('World', this)">World</a>
+    <a onclick="filterNews('Business', this)">Business</a>
+    <a onclick="filterNews('Tech', this)">Tech</a>
+    <a onclick="filterNews('Sports', this)">Sports</a>
+    <a onclick="filterNews('Entertainment', this)">Entertainment</a>
+    <a onclick="filterNews('Lifestyle', this)">Lifestyle</a>
+  </nav>
+  <div class="ticker">
+    <span>Breaking News: Heavy rains disrupt Mumbai traffic • Stock markets surge • India wins Asia Cup • New education policy announced</span>
+  </div>
+  <main>
+    <div class="content" id="newsContainer"></div>
+    <aside class="sidebar">
+      <div class="sidebar-block">
+        <h3>Trending</h3>
+        <ul>
+          <li><a href="#">Sensex crosses 70,000 mark</a></li>
+          <li><a href="#">India secures series win</a></li>
+          <li><a href="#">Tech giant launches new AI tool</a></li>
+          <li><a href="#">New policies announced by govt</a></li>
+        </ul>
+      </div>
+      <div class="sidebar-block">
+        <h3>Latest</h3>
+        <ul>
+          <li><a href="#">Flood warnings issued</a></li>
+          <li><a href="#">Cricket World Cup updates</a></li>
+          <li><a href="#">Stock market closes higher</a></li>
+          <li><a href="#">Education reforms planned</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <div class="signup-banner">
+  <h2>📩 Subscribe to Ajintha Times</h2>
+  <p>Stay updated with the latest news directly in your inbox</p>
+  <input type="email" placeholder="Enter your email" id="signupEmail">
+  <button onclick="subscribe()">Subscribe</button>
+  <p id="signupMsg" style="margin-top:10px; font-size:14px;"></p>
+</div>
+
+</section>
+
+<!-- LOGIN SECTION -->
+<section id="loginSection">
+<div class="container">
+  <h2>Admin Login</h2>
+  <label>Password:</label>
+  <input type="password" id="password" placeholder="Password">
+  <button class="btn" onclick="checkPassword()">Login</button>
+  <button class="btn" onclick="showSection('siteSection')">← Back to Site</button>
+</div>
+</section>
+
+<!-- ADMIN SECTION -->
+<section id="adminSection">
+<div class="container">
+  <h2>Add News Article</h2>
+  <form onsubmit="submitNews(event)">
+    <label>Title:</label>
+    <input type="text" id="title" required>
+    <label>Category:</label>
+    <select id="category" required>
+      <option value="">-- Select Category --</option>
+      <option value="Top Stories">Top Stories</option>
+      <option value="India">India</option>
+      <option value="World">World</option>
+      <option value="Business">Business</option>
+      <option value="Tech">Tech</option>
+      <option value="Sports">Sports</option>
+      <option value="Entertainment">Entertainment</option>
+      <option value="Lifestyle">Lifestyle</option>
+    </select>
+    <label>Image URL:</label>
+    <input type="url" id="image">
+    <label>Content:</label>
+    <textarea id="content" required></textarea>
+    <button type="submit" class="btn">➕ Add News</button>
+    <button type="button" class="btn" onclick="showSection('siteSection')">← Back to Site</button>
+  </form>
+
+  <hr>
+  <h2>Upload eNews (PDF)</h2>
+  <form onsubmit="uploadPDF(event)">
+    <label>Select PDF:</label>
+    <input type="file" id="pdfFile" accept="application/pdf" required>
+    <button type="submit" class="btn">📤 Upload PDF</button>
+  </form>
+</div>
+</section>
+
+<!-- E-NEWS SECTION -->
+<section id="enewsSection">
+  <div id="pdfPreview" style="text-align:center; padding:10px;"></div>
+  <div style="text-align:center; margin-top:20px;">
+    <button class="btn" onclick="showSection('siteSection')">← Back to Site</button>
+    <button class="btn" onclick="deletePDF()">🗑 Delete PDF</button>
+  </div>
+</section>
+
+<!-- NEWS DETAIL SECTION -->
+<section id="newsDetailSection">
+  <div class="container">
+    <h2 id="detailTitle"></h2>
+    <p style="color:gray; font-size:14px;" id="detailDate"></p>
+    <img id="detailImage" style="width:100%; border-radius:6px; margin:15px 0;" />
+    <p id="detailContent" style="font-size:16px; line-height:1.6;"></p>
+    <button class="btn" onclick="showSection('siteSection')">← Back to News</button>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 Daily Times Media Ltd. All rights reserved.</p>
+</footer>
+
+<script>
+// News, PDF, and subscription logic
+let allNews = [
+  {title:"Parliament passes key reforms", category:"Top Stories", image:"https://images.unsplash.com/photo-1520975682031-ae4c2d815d7f?w=1200", content:"Parliament witnessed heated arguments today as key bills were passed...", date: new Date().toLocaleString()},
+  {title:"India wins Asia Cup", category:"India", image:"https://images.unsplash.com/photo-1534430480875-9d91e05bbd60?w=1200", content:"India defeated Pakistan to win the Asia Cup...", date: new Date().toLocaleString()},
+  {title:"Markets surge today", category:"Business", image:"https://images.unsplash.com/photo-1521337586135-8389d3f1c2d1?w=1200", content:"Markets saw a significant surge led by tech and banking stocks...", date: new Date().toLocaleString()},
+  {title:"New AI tool launched", category:"Tech", image:"https://images.unsplash.com/photo-1551033406-611cf9ce86ab?w=1200", content:"A new AI software tool promises to revolutionize productivity...", date: new Date().toLocaleString()},
+  {title:"Sports championship results", category:"Sports", image:"https://images.unsplash.com/photo-1521412644187-c49fa049e84d?w=1200", content:"Local teams compete fiercely in the sports championship...", date: new Date().toLocaleString()},
+  {title:"Lifestyle tips for 2025", category:"Lifestyle", image:"https://images.unsplash.com/photo-1506801310323-534be5e7fca6?w=1200", content:"Explore healthy and modern lifestyle tips...", date: new Date().toLocaleString()}
+];
+
+let uploadedPDF = null;
+let uploadedFileName = null;
+
+const newsContainer = document.getElementById("newsContainer");
+
+function renderNews(newsArray){
+  newsContainer.innerHTML = "";
+  newsArray.forEach((news, index)=>{
+    const article = document.createElement("div");
+    article.className = "article";
+    article.onclick = () => openNewsDetail(index);
+    article.innerHTML = `
+      <img src="${news.image}" alt="news">
+      <div class="article-content">
+        <h2>${news.title}</h2>
+        <p>${news.content.substring(0, 80)}...</p>
+        <small style="color:gray;">🕒 ${news.date || "Date not available"}</small>
+      </div>
+    `;
+    newsContainer.appendChild(article);
+  });
+}
+renderNews(allNews);
+
+function filterNews(category, element){
+  document.querySelectorAll('nav a').forEach(link=>link.classList.remove('active'));
+  element.classList.add('active');
+  if(category==="Top Stories") renderNews(allNews);
+  else renderNews(allNews.filter(n=>n.category===category));
+}
+
+function showSection(id){
+  ["siteSection","adminSection","loginSection","enewsSection","newsDetailSection"]
+    .forEach(sec => document.getElementById(sec).classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  if(id==="enewsSection" && uploadedPDF){
+    displayPDF(uploadedPDF, uploadedFileName);
+  }
+}
+
+function openNewsDetail(index){
+  const news = allNews[index];
+  document.getElementById("detailTitle").innerText = news.title;
+  document.getElementById("detailDate").innerText = "🕒 " + (news.date || "");
+  document.getElementById("detailImage").src = news.image;
+  document.getElementById("detailContent").innerText = news.content;
+  showSection("newsDetailSection");
+}
+
+function checkPassword(){
+  const password = document.getElementById("password").value;
+  if(password==="ritesh123"){ 
+    document.getElementById("password").value=""; 
+    showSection("adminSection"); 
+  } else {
+    alert("❌ Incorrect password!");
+  }
+}
+
+function submitNews(e){
+  e.preventDefault();
+  const title = document.getElementById("title").value;
+  const category = document.getElementById("category").value;
+  const image = document.getElementById("image").value || "https://via.placeholder.com/1200x600";
+  const content = document.getElementById("content").value;
+
+  const now = new Date();
+  const dateStr = now.toLocaleString();
+
+  allNews.unshift({title, category, image, content, date: dateStr});
+  renderNews(allNews);
+  alert("✅ News Added Successfully!");
+  e.target.reset();
+  showSection("siteSection");
+}
+
+function uploadPDF(e){
+  e.preventDefault();
+  const file = document.getElementById("pdfFile").files[0];
+  if(file && file.type==="application/pdf"){
+    uploadedPDF = URL.createObjectURL(file);
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, '0');
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const yy = String(today.getFullYear()).slice(-2);
+    uploadedFileName = `enews_${dd}-${mm}-${yy}.pdf`;
+    alert("✅ PDF uploaded successfully!");
+  } else {
+    alert("❌ Please upload a valid PDF file.");
+  }
+}
+
+function displayPDF(pdfUrl, fileName){
+  const preview = document.getElementById("pdfPreview");
+  preview.innerHTML = `
+    <h2>📄 ${fileName}</h2>
+    <iframe src="${pdfUrl}" allowfullscreen></iframe>
+  `;
+}
+
+function deletePDF(){
+  uploadedPDF = null;
+  uploadedFileName = null;
+  document.getElementById("pdfPreview").innerHTML = "<p>No PDF uploaded.</p>";
+  alert("🗑 PDF deleted successfully!");
+}
+/* modified*/
+
+function subscribe() {
+  const email = document.getElementById("signupEmail").value;
+  const msgBox = document.getElementById("signupMsg");
+
+  if (email && email.includes("@")) {
+    fetch("subscribe.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: "email=" + encodeURIComponent(email)
+    })
+    .then(res => res.text())
+    .then(data => {
+      msgBox.innerHTML = data;  // response from PHP
+      document.getElementById("signupEmail").value = "";
+    })
+    .catch(() => {
+      msgBox.innerHTML = "❌ Error connecting to server.";
+    });
+  } else {
+    msgBox.innerHTML = "❌ Please enter a valid email.";
+  }
+}
+
+</script>
+
+</body>
+</html>
